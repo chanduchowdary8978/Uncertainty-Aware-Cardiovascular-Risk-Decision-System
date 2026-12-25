@@ -74,7 +74,7 @@ Improves recall of high-risk patients.
 ## Uncertainty Estimation
 
 - Bootstrap resampling used to estimate prediction variance  
-- Confidence intervals computed for each prediction  
+- Bootstrap-based prediction-variability intervals estimated for each prediction (these are not automatically calibrated clinical confidence intervals)  
 
 Policy:
 - High risk + high uncertainty → defer decision  
