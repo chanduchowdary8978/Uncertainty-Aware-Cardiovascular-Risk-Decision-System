@@ -154,4 +154,14 @@ Data → Preprocessing → Feature Engineering → Model → Calibration
 - Add experiment tracking (MLflow)  
 - Deploy using FastAPI  
 - Add monitoring for drift and calibration  
-- Extend to survival analysis with longitudinal data  
+- Extend to survival analysis with longitudinal data
+
+---
+
+## Clinical and statistical interpretation
+
+This repository is a machine-learning decision-support experiment on the dataset described in the notebook; it is not a clinically validated risk calculator, medical device, or diagnostic tool. The reported ROC-AUC of approximately 0.80 is a dataset- and split-specific ranking result, not evidence of clinical utility or calibrated individual risk in another population. Do not interpret the risk tiers as treatment or referral instructions.
+
+Calibration, bootstrap uncertainty, and cost-sensitive thresholding answer different questions: calibration concerns probability reliability, bootstrap spread reflects sampling/model variability under the chosen resampling scheme, and threshold optimization encodes an assumed error-cost ratio. None of these alone guarantees that a prediction is safe to act on. The bootstrap interval is not automatically a patient-level confidence interval with guaranteed coverage.
+
+The dataset is partly synthetic and lacks longitudinal outcomes. External validation, subgroup sample counts, calibration-by-group, prospective evaluation, and clinician-led review would be required before any real-world clinical use. Feature associations and SHAP explanations are not causal effects.
