@@ -165,3 +165,33 @@ This repository is a machine-learning decision-support experiment on the dataset
 Calibration, bootstrap uncertainty, and cost-sensitive thresholding answer different questions: calibration concerns probability reliability, bootstrap spread reflects sampling/model variability under the chosen resampling scheme, and threshold optimization encodes an assumed error-cost ratio. None of these alone guarantees that a prediction is safe to act on. The bootstrap interval is not automatically a patient-level confidence interval with guaranteed coverage.
 
 The dataset is partly synthetic and lacks longitudinal outcomes. External validation, subgroup sample counts, calibration-by-group, prospective evaluation, and clinician-led review would be required before any real-world clinical use. Feature associations and SHAP explanations are not causal effects.
+
+---
+
+## Visual workflow
+
+```mermaid
+flowchart TD
+    A(["Cardiovascular dataset"]) --> B["Preprocessing + derived features"]
+    B --> C["Train candidate classifiers"]
+    C --> D["Stratified model evaluation"]
+    D --> E["Select model"]
+    E --> F["Probability calibration"]
+    F --> G["Bootstrap prediction variability"]
+    G --> H["Cost-sensitive threshold analysis"]
+    H --> I{"Risk and uncertainty policy"}
+    I -->|High risk · lower uncertainty| J["High-risk category"]
+    I -->|Moderate risk| K["Moderate-risk category"]
+    I -->|Low risk| L["Low-risk category"]
+    I -->|High uncertainty| M["Defer / review"]
+    classDef data fill:#e8f1ff,stroke:#356ac3,color:#142b4d
+    classDef model fill:#f1eaff,stroke:#7952b3,color:#30204b
+    classDef decision fill:#fff2d9,stroke:#b7791f,color:#4a3210
+    classDef output fill:#e6f5ed,stroke:#27835a,color:#153d2b
+    class A data
+    class B,C,D,E,F,G model
+    class H,I decision
+    class J,K,L,M output
+```
+
+This is an experimental decision-support pipeline on a partly synthetic dataset, not a clinically validated risk calculator. Bootstrap variability is not automatically a calibrated clinical confidence interval.
